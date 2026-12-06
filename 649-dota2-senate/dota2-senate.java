@@ -1,32 +1,25 @@
-
-import java.util.*;
-
 class Solution {
     public String predictPartyVictory(String senate) {
-        Queue<Integer> radiant = new LinkedList<>();
-        Queue<Integer> dire = new LinkedList<>();
+
+        Queue<Integer> rq = new LinkedList<>();
+        Queue<Integer> dq = new LinkedList<>();
 
         int n = senate.length();
 
-        for (int i = 0; i < n; i++) {
-            if (senate.charAt(i) == 'R') {
-                radiant.offer(i);
-            } else {
-                dire.offer(i);
-            }
+        for(int i = 0;i<n;i++){
+            if(senate.charAt(i) == 'R') rq.offer(i);
+            else dq.offer(i);
         }
 
-        while (!radiant.isEmpty() && !dire.isEmpty()) {
-            int r = radiant.poll();
-            int d = dire.poll();
+        while(!rq.isEmpty() && !dq.isEmpty()){
+            int r = rq.poll();
+            int d = dq.poll();
 
-            if (r < d) {
-                radiant.offer(r + n);
-            } else {
-                dire.offer(d + n);
-            }
+            if(r < d) rq.offer(r+n);
+            else dq.offer(d+n);
         }
 
-        return radiant.isEmpty() ? "Dire" : "Radiant";
+        return rq.isEmpty() ? "Dire" : "Radiant";
+
     }
 }
