@@ -10,7 +10,7 @@ class RecentCounter {
 
         queue.add(t);
         while(!queue.isEmpty() && t-3000 > queue.peek()){
-            queue.poll();
+            queue.remove();
         }
 
         return queue.size();
