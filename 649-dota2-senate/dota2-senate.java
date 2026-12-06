@@ -17,8 +17,7 @@ class Solution {
             else dq.add(d+senate.length());
         }
 
-        if(rq.isEmpty()) return "Dire";
-        return "Radiant";
+        return rq.isEmpty() ? "Dire" : "Radiant";
 
     }
 }
