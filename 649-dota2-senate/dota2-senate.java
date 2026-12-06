@@ -4,7 +4,9 @@ class Solution {
         Queue<Integer> rq = new LinkedList<>();
         Queue<Integer> dq = new LinkedList<>();
 
-        for(int i = 0;i<senate.length();i++){
+        int n = senate.length();
+
+        for(int i = 0;i<n;i++){
             if(senate.charAt(i) == 'R') rq.offer(i);
             else dq.offer(i);
         }
@@ -13,8 +15,8 @@ class Solution {
             int r = rq.poll();
             int d = dq.poll();
 
-            if(r < d) rq.offer(r+senate.length());
-            else dq.offer(d+senate.length());
+            if(r < d) rq.offer(r+n);
+            else dq.offer(d+n);
         }
 
         return rq.isEmpty() ? "Dire" : "Radiant";
