@@ -15,27 +15,14 @@ class Solution {
             return null;
         }
 
-        ListNode temp = head;
+        ListNode slow=head;
+        ListNode fast=head.next.next;
 
-        int size = 0;
-
-        while(temp != null){
-            temp = temp.next;
-            size++;
-        }
-
-        int pos = size/2;
-        pos--;
-        int counter = 0;
-        ListNode curr = head;
-
-        while(counter < pos){
-            curr = curr.next;
-            counter++;
-        }
-        System.out.println(counter +" "+pos);
-
-        curr.next = curr.next.next;        
+        while(fast!=null && fast.next!=null){
+            slow = slow.next;
+            fast = fast.next.next;
+        }        
+        slow.next = slow.next.next;
 
         return head;
 
